@@ -1,0 +1,11 @@
+# Python virtual environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Data files (CSV/Excel)
+*.csv
+*.xlsx
+
+# Chrome Driver logs
+ghostdriver.log
