@@ -69,24 +69,30 @@ for market in markets:
 
                         writer.writerow([today, market['name'], address, price])
                         count += 1
-                    except:
+                    except Exception as e:
+                        # Likely an ad card masquerading as a listing — skip but log.
+                        print(f"  ! Skipped a card: {e.__class__.__name__}")
                         continue
-            
+
             print(f"✅ Saved {count} verified listings for {market['name']}.")
+            if count == 0:
+                print("  ! 0 listings parsed — Redfin may have changed their markup. "
+                      "Check the SELECTORS at the top of the file.")
 
             # --- NEXT PAGE ---
             driver.execute_script("window.scrollTo(0, document.body.scrollHeight * 0.9);")
             time.sleep(2)
-            
+
             try:
                 next_btn = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, 'button[title="Next Page"], [data-rf-test-id="next-page"]')))
                 driver.execute_script("arguments[0].click();", next_btn)
-                time.sleep(3) 
-            except:
+                time.sleep(3)
+            except Exception as e:
+                print(f"  ! No next-page button reachable ({e.__class__.__name__}). Moving on.")
                 break
 
         except Exception as e:
-            print(f"🛑 Finished {market['name']}.")
+            print(f"🛑 Finished {market['name']} ({e.__class__.__name__}: {e}).")
             break
 
 print(f"\n✨ SUCCESS: Data saved to: {filename}")

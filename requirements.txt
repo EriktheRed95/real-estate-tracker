@@ -1,0 +1,5 @@
+selenium>=4.15
+webdriver-manager>=4.0
+pandas>=2.0
+streamlit>=1.30
+plotly>=5.18
